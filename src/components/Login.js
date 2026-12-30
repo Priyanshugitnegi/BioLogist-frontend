@@ -14,6 +14,7 @@ const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [stayLoggedIn, setStayLoggedIn] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -28,7 +29,7 @@ const Login = () => {
         password,
       });
 
-      login(res.data.access, res.data.refresh);
+      login(res.data.access, res.data.refresh, stayLoggedIn);
       navigate("/");
     } catch (err) {
       setError(
@@ -55,7 +56,6 @@ const Login = () => {
         `,
       }}
     >
-      {/* BRANDING */}
       <div className="login-brand">
         <div className="login-brand-logo">
           <img
@@ -68,27 +68,17 @@ const Login = () => {
         <p>Life Sciences • Research • Lab Solutions</p>
       </div>
 
-      {/* LOGIN CARD */}
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="login-heading">
           <span className="login-eyebrow">WELCOME BACK</span>
-
           <h2>Customer Login</h2>
-
-          <p>
-            Sign in to continue to your BioLogist account.
-          </p>
+          <p>Sign in to continue to your BioLogist account.</p>
         </div>
 
-        {error && (
-          <div className="login-error">
-            {error}
-          </div>
-        )}
+        {error && <div className="login-error">{error}</div>}
 
         <div className="login-field">
           <label htmlFor="username">Username</label>
-
           <input
             id="username"
             type="text"
@@ -124,6 +114,17 @@ const Login = () => {
           </div>
         </div>
 
+        <div className="login-remember">
+          <label>
+            <input
+              type="checkbox"
+              checked={stayLoggedIn}
+              onChange={(e) => setStayLoggedIn(e.target.checked)}
+            />
+            <span>Stay logged in</span>
+          </label>
+        </div>
+
         <button
           type="submit"
           className="login-submit"
@@ -147,7 +148,6 @@ const Login = () => {
         </div>
       </form>
 
-      {/* COPYRIGHT */}
       <div className="login-bottom">
         © 2026 BioLogist Scientific Private Limited. All rights reserved.
       </div>

@@ -32,7 +32,9 @@ api.interceptors.request.use(
     if (isPublicEndpoint) {
       delete config.headers.Authorization;
     } else {
-      const token = localStorage.getItem("access");
+      const token =
+        localStorage.getItem("access") ||
+        sessionStorage.getItem("access");
 
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;

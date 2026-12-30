@@ -447,3 +447,27 @@
     margin-top: 18px;
   }
 }
+
+
+.login-remember {
+  display: flex;
+  align-items: center;
+  margin: 16px 0 20px;
+}
+
+.login-remember label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.login-remember input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0d9488;
+  cursor: pointer;
+}

@@ -1,3 +1,4 @@
+
 import React from "react";
 import "./Contact.css";
 
@@ -22,6 +23,11 @@ export default function Contact() {
             <h2>Get in Touch</h2>
 
             <div className="contact-detail">
+              <strong>Company Name</strong>
+              <p>BioLogist Scientific Private Limited</p>
+            </div>
+
+            <div className="contact-detail">
               <strong>Email Address</strong>
               <a href="mailto:biologist.scientific@yahoo.com">
                 biologist.scientific@yahoo.com
@@ -29,16 +35,19 @@ export default function Contact() {
             </div>
 
             <div className="contact-detail">
-              <strong>Phone Number</strong>
+              <strong>Phone Numbers</strong>
               <a href="tel:+919315499796">
                 +91 9315499796
+              </a>
+              <a href="tel:+919971979690">
+                +91 9971979690
               </a>
             </div>
 
             <div className="contact-detail">
               <strong>Our Address</strong>
               <p>
-                BioLogist Sales & Services,
+                BioLogist Scientific Private Limited,
                 <br />
                 201/235C, Shanti Complex,
                 <br />

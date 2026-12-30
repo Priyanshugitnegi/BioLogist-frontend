@@ -26,7 +26,7 @@ export default function SearchBar() {
     const timer = setTimeout(() => {
       setLoading(true);
       axios
-        .get(`http://127.0.0.1:8000/api/products/search/?q=${encodeURIComponent(query)}`)
+        .get(`https://api.biologistinfo.com/api/products/search/?q=${encodeURIComponent(query)}`)
         .then(res => {
           const results = res.data.results || [];
           setSuggestions(results);

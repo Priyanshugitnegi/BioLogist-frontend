@@ -7,7 +7,7 @@ export default function Team() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('http://127.0.0.1:8000/api/team/')
+    axios.get('https://api.biologistinfo.com/api/team/')
       .then(res => {
         console.log("Team API:", res.data);
         setTeam(res.data);

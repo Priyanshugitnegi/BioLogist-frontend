@@ -2,7 +2,7 @@ import axios from "axios";
 
 // For development (local)
 const API = axios.create({
-  baseURL: "http://127.0.0.1:8000/api",
+  baseURL: "https://api.biologistinfo.com/api",
 });
 
 // For production (Render) – uncomment later

@@ -26,7 +26,7 @@ export default function SearchDropdown() {
       setLoading(true);
       axios
         .get(
-          `http://127.0.0.1:8000/api/products/search/?q=${encodeURIComponent(
+          `https://api.biologistinfo.com/api/products/search/?q=${encodeURIComponent(
             query.trim()
           )}`
         )

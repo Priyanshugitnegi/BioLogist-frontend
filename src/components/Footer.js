@@ -1,8 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  Facebook,
-  Linkedin,
   Instagram,
   Mail,
   Phone,
@@ -17,49 +15,36 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
 
-        {/* LOGO & DESCRIPTION */}
+        {/* COMPANY INFORMATION */}
         <div className="footer-section logo-section">
           <Link to="/" className="footer-logo">
             <img
               src={logo}
-              alt="BioLogist Private Limited"
+              alt="BioLogist Scientific Private Limited"
               className="footer-logo-img"
             />
-            <span className="footer-brand">BioLogist Private Limited</span>
+
+            <span className="footer-brand">
+              BioLogist Scientific Private Limited
+            </span>
           </Link>
 
           <p className="footer-desc">
-            BioLogist Private Limited delivers high-quality molecular biology
-            kits, reagents, and solutions designed for precision,
-            reproducibility, and efficiency in modern laboratories.
+            BioLogist Scientific Private Limited delivers high-quality
+            molecular biology kits, reagents, and solutions designed for
+            precision, reproducibility, and efficiency in modern laboratories.
           </p>
 
+          {/* OFFICIAL INSTAGRAM */}
           <div className="social-links">
-            <a 
-              href="https://facebook.com"
-              aria-label="Facebook"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Facebook size={20} />
-            </a>
-
-            <a 
-              href="https://linkedin.com"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Linkedin size={20} />
-            </a>
-
-            <a 
-              href="https://instagram.com"
-              aria-label="Instagram"
+            <a
+              href="https://www.instagram.com/biologist_scientific/"
+              aria-label="BioLogist Scientific Instagram"
               target="_blank"
               rel="noopener noreferrer"
             >
               <Instagram size={20} />
+              <span>Follow us on Instagram</span>
             </a>
           </div>
         </div>
@@ -67,6 +52,7 @@ const Footer = () => {
         {/* QUICK LINKS */}
         <div className="footer-section">
           <h3 className="footer-title">Quick Links</h3>
+
           <ul className="footer-links">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/products">Products</Link></li>
@@ -79,27 +65,32 @@ const Footer = () => {
         {/* PRODUCT CATEGORIES */}
         <div className="footer-section">
           <h3 className="footer-title">Product Categories</h3>
+
           <ul className="footer-links">
             <li>
               <Link to="/products?category=reverse-transcription-rt-pcr">
                 Reverse Transcription & RT-PCR
               </Link>
             </li>
+
             <li>
               <Link to="/products?category=pcr-real-time-pcr">
                 PCR & Real-Time PCR
               </Link>
             </li>
+
             <li>
               <Link to="/products?category=proteomics">
                 Proteomics
               </Link>
             </li>
+
             <li>
               <Link to="/products?category=dna-rna-purification-kits-column-system">
                 DNA & RNA Purification
               </Link>
             </li>
+
             <li>
               <Link to="/products?category=bio-transformation-kit">
                 Bio Transformation Kits
@@ -108,38 +99,41 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* CONTACT INFO */}
+        {/* CONTACT INFORMATION */}
         <div className="footer-section">
           <h3 className="footer-title">Get in Touch</h3>
 
           <div className="contact-item">
             <Mail size={18} />
-            <a href="mailto:biologistservices@gmail.com">
-              biologistservices@gmail.com
+            <a href="mailto:biologist.scientific@yahoo.com">
+              biologist.scientific@yahoo.com
             </a>
           </div>
 
           <div className="contact-item">
             <Phone size={18} />
-            <a href="tel:+919997635496">+91 9997635496</a>
+            <a href="tel:+919315499796">
+              +91 9315499796
+            </a>
           </div>
 
           <div className="contact-item">
             <MapPin size={18} />
             <span>
-              BioLogist Sales & Services<br />
-              201/235C, Shanti Complex,<br />
-              New Manglapuri Village, Sultanpur,<br />
+              BioLogist Sales & Services,
+              201/235C, Shanti Complex,
+              New Manglapuri Village, Sultanpur,
               New Delhi, Delhi 110030, India
             </span>
           </div>
         </div>
+
       </div>
 
-      {/* BOTTOM BAR */}
+      {/* COPYRIGHT */}
       <div className="footer-bottom">
         <p>
-          © {new Date().getFullYear()} BioLogist Private Limited. All rights reserved.
+          © 2027 BioLogist Scientific Private Limited. All rights reserved.
         </p>
       </div>
     </footer>

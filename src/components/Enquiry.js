@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import api from "../api/axios";
@@ -10,7 +11,8 @@ const Enquiry = () => {
   const [form, setForm] = useState({
     name: "",
     email: "",
-    company: "",
+    phone: "",
+    institution: "",
     message: "",
   });
 
@@ -24,24 +26,29 @@ const Enquiry = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // ✅ ALWAYS ALLOW SUBMISSION
     const payload = {
       name: form.name,
       email: form.email,
-      phone: form.company,
+      phone: form.phone,
+      institution_name: form.institution,
       message: form.message,
-
-      // ✅ PRODUCT ENQUIRY (optional)
       product: enquiry?.productId ? Number(enquiry.productId) : null,
       variant: enquiry?.variantId ? Number(enquiry.variantId) : null,
     };
 
     try {
       setLoading(true);
+
       await api.post("/api/enquiry/", payload);
 
       setSuccess(true);
-      setForm({ name: "", email: "", company: "", message: "" });
+      setForm({
+        name: "",
+        email: "",
+        phone: "",
+        institution: "",
+        message: "",
+      });
     } catch (err) {
       console.error(err.response?.data || err.message);
       alert("Failed to submit enquiry. Please try again.");
@@ -53,15 +60,12 @@ const Enquiry = () => {
   return (
     <div className="contact-page">
       <div className="contact-container">
-        <h1>
-          {enquiry ? "Product Enquiry" : "General Enquiry"}
-        </h1>
+        <h1>{enquiry ? "Product Enquiry" : "General Enquiry"}</h1>
 
         <p className="subtitle">
           Submit an enquiry for pricing, availability, or technical details.
         </p>
 
-        {/* ✅ PRODUCT CONTEXT (ONLY IF EXISTS) */}
         {enquiry && (
           <div className="enquiry-context">
             <h3>Enquiry Details</h3>
@@ -71,7 +75,6 @@ const Enquiry = () => {
           </div>
         )}
 
-        {/* ✅ SUCCESS MESSAGE */}
         {success && (
           <div className="success-box">
             ✅ Enquiry submitted successfully. Our team will contact you soon.
@@ -100,10 +103,19 @@ const Enquiry = () => {
           </div>
 
           <input
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            required
+            value={form.phone}
+            onChange={handleChange}
+          />
+
+          <input
             type="text"
-            name="company"
+            name="institution"
             placeholder="Institution / Company"
-            value={form.company}
+            value={form.institution}
             onChange={handleChange}
           />
 

@@ -1,23 +1,43 @@
+
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://api.biologistinfo.com",
+  baseURL: "http://127.0.0.1:8000",
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-// 🔐 Attach JWT automatically (EXCEPT login & refresh)
 api.interceptors.request.use(
   (config) => {
-    const isAuthEndpoint =
-      config.url?.includes("/api/auth/login/") ||
-      config.url?.includes("/api/auth/refresh/");
+    const publicEndpoints = [
+      "/api/auth/login/",
+      "/api/auth/register/",
+      "/api/auth/refresh/",
+      "/api/enquiry/",
+      "/api/categories/",
+      "/api/products/",
+      "/api/team/",
+    ];
 
-    if (!isAuthEndpoint) {
+    const requestPath = new URL(
+      config.url,
+      config.baseURL
+    ).pathname;
+
+    const isPublicEndpoint = publicEndpoints.some(
+      (endpoint) => requestPath.startsWith(endpoint)
+    );
+
+    if (isPublicEndpoint) {
+      delete config.headers.Authorization;
+    } else {
       const token = localStorage.getItem("access");
+
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
+      } else {
+        delete config.headers.Authorization;
       }
     }
 

@@ -53,7 +53,7 @@ const Home = () => {
       <section className="home-hero">
         <div className="home-container">
           <h1 className="home-title">
-            BioLogist Private Limited<br />
+            BioLogist Scientific Private Limited<br />
             <span>Precision Biotech Solutions</span>
           </h1>
 
@@ -73,7 +73,6 @@ const Home = () => {
         </div>
       </section>
 
-      
       {/* ================= PRODUCT CATEGORIES ================= */}
       <section className="category-section">
         <h2 className="section-title">Product Categories</h2>
@@ -117,34 +116,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      
-      {/* ================= ADVERTISEMENT VIDEO =================
-      <section className="home-video">
-        <div className="home-container video-wrapper">
-          <div className="video-text">
-            <h2>Built for Research. Trusted by Labs.</h2>
-            <p>
-              BioLogist Private Limited delivers reliable molecular biology
-              solutions for research, diagnostics, and innovation.
-            </p>
-
-            <Link to="/products" className="btn-primary">
-              Explore Products
-            </Link>
-          </div>
-
-          <div className="video-box">
-            <video
-              src="/videos/video1.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          </div>
-        </div>
-      </section> */}
 
       {/* ================= SOLUTIONS ================= */}
       <section className="home-solutions">

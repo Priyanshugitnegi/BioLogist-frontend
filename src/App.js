@@ -1,5 +1,6 @@
+
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -10,41 +11,35 @@ import Cart from "./components/Cart";
 import Enquiry from "./components/Enquiry";
 import OrderSuccess from "./components/OrderSuccess";
 import About from "./components/About";
-import Contact from "./components/Contact";   // ✅ ADD THIS
-
+import Contact from "./components/Contact";
 import Login from "./components/Login";
 import Signup from "./components/Signup";
 
 import "./App.css";
 
 function App() {
+  const location = useLocation();
+  const isAuthPage =
+    location.pathname === "/login" ||
+    location.pathname === "/signup";
+
   return (
     <div className="App">
-      <Navbar />
+      {!isAuthPage && <Navbar />}
 
       <main>
         <Routes>
-          {/* ================= PUBLIC ================= */}
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/product/:slug" element={<ProductDetail />} />
           <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} /> {/* ✅ FIXED */}
-
-          {/* ================= CART ================= */}
+          <Route path="/contact" element={<Contact />} />
           <Route path="/cart" element={<Cart />} />
-
-          {/* ================= ENQUIRY ================= */}
           <Route path="/enquiry" element={<Enquiry />} />
-
-          {/* ================= AUTH ================= */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-
-          {/* ================= OTHER ================= */}
           <Route path="/order-success" element={<OrderSuccess />} />
 
-          {/* ================= 404 ================= */}
           <Route
             path="*"
             element={
@@ -58,7 +53,7 @@ function App() {
         </Routes>
       </main>
 
-      <Footer />
+      {!isAuthPage && <Footer />}
     </div>
   );
 }

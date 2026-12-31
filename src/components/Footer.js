@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -35,7 +36,6 @@ const Footer = () => {
             precision, reproducibility, and efficiency in modern laboratories.
           </p>
 
-          {/* OFFICIAL INSTAGRAM */}
           <div className="social-links">
             <a
               href="https://www.instagram.com/biologist_scientific/"
@@ -118,9 +118,16 @@ const Footer = () => {
           </div>
 
           <div className="contact-item">
+            <Phone size={18} />
+            <a href="tel:+919971979690">
+              +91 9971979690
+            </a>
+          </div>
+
+          <div className="contact-item">
             <MapPin size={18} />
             <span>
-              BioLogist Sales & Services,
+              BioLogist Scientific Private Limited,
               201/235C, Shanti Complex,
               New Manglapuri Village, Sultanpur,
               New Delhi, Delhi 110030, India

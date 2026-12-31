@@ -257,7 +257,7 @@ const Signup = () => {
       </form>
 
       <div className="signup-bottom">
-        © 2026 BioLogist Scientific Private Limited. All rights reserved.
+        © 2027 BioLogist Scientific Private Limited. All rights reserved.
       </div>
     </div>
   );

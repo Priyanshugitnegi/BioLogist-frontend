@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -9,15 +8,14 @@ import {
 } from "lucide-react";
 
 import API from "../api/axios";
-import "./Footer.css";
-
-// Import your existing logo
 import logo from "../assets/logo.png";
+
+import "./Footer.css";
 
 const Footer = () => {
   const [categories, setCategories] = useState([]);
 
-  // Fetch latest categories from backend
+  // Fetch categories from backend
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -29,10 +27,7 @@ const Footer = () => {
 
         setCategories(data);
       } catch (error) {
-        console.error(
-          "Footer category fetch failed:",
-          error
-        );
+        console.error("Footer category fetch failed:", error);
       }
     };
 
@@ -44,7 +39,7 @@ const Footer = () => {
 
       <div className="footer-container">
 
-        {/* BRAND SECTION */}
+        {/* COMPANY INFORMATION */}
         <div className="footer-section logo-section">
 
           <Link to="/" className="footer-logo">
@@ -65,8 +60,7 @@ const Footer = () => {
             BioLogist Scientific Private Limited delivers
             high-quality molecular biology kits, reagents,
             and solutions designed for precision,
-            reproducibility, and efficiency in modern
-            laboratories.
+            reproducibility, and efficiency in modern laboratories.
           </p>
 
           <div className="social-links">
@@ -85,7 +79,6 @@ const Footer = () => {
 
         </div>
 
-
         {/* QUICK LINKS */}
         <div className="footer-section">
 
@@ -94,7 +87,6 @@ const Footer = () => {
           </h3>
 
           <ul className="footer-links">
-
             <li>
               <Link to="/">Home</Link>
             </li>
@@ -114,11 +106,9 @@ const Footer = () => {
             <li>
               <Link to="/enquiry">Enquiry</Link>
             </li>
-
           </ul>
 
         </div>
-
 
         {/* DYNAMIC PRODUCT CATEGORIES */}
         <div className="footer-section">
@@ -130,69 +120,68 @@ const Footer = () => {
           <ul className="footer-links">
 
             {categories.map((cat) => (
-
               <li key={cat.id}>
-
                 <Link
                   to={`/products?category=${encodeURIComponent(cat.slug)}`}
                 >
                   {cat.name}
                 </Link>
-
               </li>
-
             ))}
 
           </ul>
 
         </div>
 
-
-        {/* CONTACT DETAILS */}
+        {/* CONTACT INFORMATION */}
         <div className="footer-section">
 
           <h3 className="footer-title">
             Get in Touch
           </h3>
 
+          {/* EMAIL */}
           <div className="contact-item">
-
             <Mail size={18} />
 
             <a href="mailto:biologist.scientific@yahoo.com">
               biologist.scientific@yahoo.com
             </a>
-
           </div>
 
+          {/* PHONE NUMBER 1 */}
           <div className="contact-item">
-
             <Phone size={18} />
 
             <a href="tel:+919315499796">
               +91 9315499796
             </a>
-
           </div>
 
+          {/* PHONE NUMBER 2 */}
           <div className="contact-item">
+            <Phone size={18} />
 
+            <a href="tel:+919971979690">
+              +91 9971979690
+            </a>
+          </div>
+
+          {/* COMPANY ADDRESS */}
+          <div className="contact-item">
             <MapPin size={18} />
 
             <span>
-              BioLogist Sales & Services,
+              BioLogist Scientific Private Limited,
               201/235C, Shanti Complex,
-              New Manglapuri Village,
-              Sultanpur, New Delhi,
-              Delhi 110030, India
+              New Manglapuri Village, Sultanpur,
+              New Delhi, Delhi 110030, India
             </span>
-
           </div>
 
         </div>
 
       </div>
-
 
       {/* COPYRIGHT */}
       <div className="footer-bottom">

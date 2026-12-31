@@ -9,6 +9,20 @@ import logo from "../assets/logo.png";
 import "./Navbar.css";
 import SearchDropdown from "./SearchDropdown";
 
+// Display TM as a small raised trademark
+const formatTrademark = (name) => {
+  if (!name) return name;
+
+  return name.split(/TM\b/g).map((part, index, arr) => (
+    <React.Fragment key={index}>
+      {part}
+      {index < arr.length - 1 && (
+        <sup className="trademark-symbol">TM</sup>
+      )}
+    </React.Fragment>
+  ));
+};
+
 const Navbar = () => {
   const [categories, setCategories] = useState([]);
   const [showMegaMenu, setShowMegaMenu] = useState(false);
@@ -109,6 +123,7 @@ const Navbar = () => {
               <div className="mega-menu">
 
                 <div className="mega-left">
+
                   <div
                     className="mega-cat"
                     onClick={() => goToCategory("all")}
@@ -125,16 +140,20 @@ const Navbar = () => {
                       onMouseEnter={() => setActiveCategory(cat)}
                       onClick={() => goToCategory(cat.slug)}
                     >
-                      <span>{cat.name}</span>
+                      <span>
+                        {formatTrademark(cat.name)}
+                      </span>
 
                       <span className="cat-count">
                         ({cat.product_count || 0})
                       </span>
                     </div>
                   ))}
+
                 </div>
 
                 <div className="mega-right">
+
                   {activeCategory?.subcategories?.length ? (
                     activeCategory.subcategories.map((sub) => (
                       <div
@@ -144,7 +163,7 @@ const Navbar = () => {
                           goToSubcategory(activeCategory.slug, sub.id)
                         }
                       >
-                        {sub.name}
+                        {formatTrademark(sub.name)}
                       </div>
                     ))
                   ) : (
@@ -152,6 +171,7 @@ const Navbar = () => {
                       No subcategories available
                     </div>
                   )}
+
                 </div>
 
               </div>

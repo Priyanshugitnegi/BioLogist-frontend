@@ -1,164 +1,180 @@
-/* ===============================
-   PAGE WRAPPER
-================================ */
+/* =====================================
+   PRODUCTS PAGE
+===================================== */
+
 .products-page {
-  padding: 32px 5%;
-  background: #f8fafc;
+  width: 100%;
   min-height: 100vh;
+  padding: 0 5% 50px;
+  box-sizing: border-box;
+  background: #f8fafc;
 }
 
-/* ===============================
-   HEADER
-================================ */
+/* =====================================
+   PAGE HEADER
+===================================== */
+
 .products-header {
   text-align: center;
-  margin-bottom: 32px;
+  padding: 85px 15px 28px;
 }
 
 .products-header h1 {
-  font-size: 32px;
-  font-weight: 700;
-  color: #1e293b;
+  color: #202b3a;
+  font-size: 28px;
+  font-weight: 750;
+  margin: 0 0 12px;
 }
 
 .products-header p {
-  margin-top: 8px;
-  font-size: 15px;
-  color: #64748b;
+  color: #78818c;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
 }
 
-/* ===============================
-   CATEGORY BAR
-================================ */
+/* =====================================
+   CATEGORY FILTER BAR
+===================================== */
+
 .category-bar {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
   overflow-x: auto;
-  padding-bottom: 12px;
-  margin-bottom: 30px;
+  overflow-y: hidden;
+  padding: 12px 0;
+  margin-bottom: 25px;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
 .category-bar::-webkit-scrollbar {
-  height: 6px;
+  height: 5px;
+}
+
+.category-bar::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .category-bar::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 4px;
+  border-radius: 10px;
 }
 
-/* CATEGORY PILL */
 .category-pill {
-  display: flex;
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 8px 14px;
-  font-size: 14px;
+  padding: 9px 13px;
+  border: 1px solid #e1e5eb;
+  border-radius: 25px;
+  background: #fff;
+  color: #263244;
+  font-size: 12px;
   font-weight: 500;
-  color: #334155;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 999px;
-  white-space: nowrap;
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
-.category-pill span {
-  background: #e2e8f0;
-  color: #334155;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-
-/* ACTIVE / HOVER */
 .category-pill:hover {
-  background: #f1f5f9;
+  border-color: #702dcc;
+  color: #702dcc;
 }
 
 .category-pill.active {
   background: #1e293b;
-  color: #ffffff;
   border-color: #1e293b;
+  color: #fff;
+}
+
+.category-pill span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 12px;
+  background: #e8edf3;
+  color: #344054;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .category-pill.active span {
   background: #475569;
-  color: #ffffff;
+  color: #fff;
 }
 
-/* ===============================
-   PRODUCTS GRID
-================================ */
+/* =====================================
+   PRODUCT GRID
+===================================== */
+
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: stretch;
 }
 
-/* ===============================
+/* =====================================
    PRODUCT CARD
-================================ */
+===================================== */
+
 .product-card {
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 13px;
   text-decoration: none;
-  color: inherit;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  color: #202b3a;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.045);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
 }
 
-/* IMAGE */
 .product-card img {
+  display: block;
   width: 100%;
-  height: 160px;
+  height: 150px;
   object-fit: contain;
-  margin-bottom: 12px;
+  object-position: center;
+  background: #fff;
+  margin-bottom: 14px;
 }
 
-/* INFO */
 .product-card h3 {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1e293b;
-  margin-bottom: 4px;
+  color: #202b3a;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.55;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
 }
 
 .product-card p {
-  font-size: 13px;
-  color: #64748b;
+  color: #78818c;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
 }
 
-/* ===============================
-   EMPTY STATE
-================================ */
-.no-products {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-size: 15px;
-  color: #64748b;
-  padding: 40px 0;
-}
-
-/* ===============================
-   RESPONSIVE
-================================ */
-@media (max-width: 768px) {
-  .products-header h1 {
-    font-size: 26px;
-  }
-
-  .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  }
-}
+/* =====================================
+   TRADEMARK SYMBOL
+===================================== */
 
 .trademark-symbol {
   display: inline;
@@ -168,4 +184,112 @@
   margin-left: 0;
   padding: 0;
   letter-spacing: -0.5px;
+}
+
+/* =====================================
+   NO PRODUCTS
+===================================== */
+
+.no-products {
+  grid-column: 1 / -1;
+  padding: 50px 15px;
+  text-align: center;
+  color: #78818c;
+  font-size: 15px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1200px) {
+  .products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .products-page {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .product-card img {
+    height: 140px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .products-page {
+    padding: 0 15px 35px;
+  }
+
+  .products-header {
+    padding: 45px 10px 20px;
+  }
+
+  .products-header h1 {
+    font-size: 24px;
+  }
+
+  .products-header p {
+    font-size: 12px;
+  }
+
+  .category-bar {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .category-pill {
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-card {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .product-card img {
+    height: 120px;
+    margin-bottom: 10px;
+  }
+
+  .product-card h3 {
+    font-size: 12px;
+  }
+
+  .product-card p {
+    font-size: 10px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 160px;
+  }
 }

@@ -123,12 +123,34 @@ const Products = () => {
     return isKit ? kitBoxImg : bufferBottleImg;
   };
 
+  /* =======================
+     VARIANT DISPLAY
+  ======================= */
+  const getVariantDisplay = (product) => {
+    const variants = product.variants || [];
+
+    if (variants.length === 1) {
+      const packSize = variants[0].quantity;
+
+      return packSize
+        ? `Pack Size: ${packSize}`
+        : "Pack size unavailable";
+    }
+
+    if (variants.length > 1) {
+      return `${variants.length} variants`;
+    }
+
+    return "No variants available";
+  };
+
   return (
     <div className="products-page">
 
       {/* PAGE HEADER */}
       <header className="products-header">
         <h1>Our Products</h1>
+
         <p>
           Premium molecular biology reagents trusted worldwide
         </p>
@@ -186,7 +208,7 @@ const Products = () => {
               </h3>
 
               <p>
-                {product.variants?.length || 0} variants
+                {getVariantDisplay(product)}
               </p>
 
             </Link>

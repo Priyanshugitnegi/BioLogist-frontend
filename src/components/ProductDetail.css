@@ -3,6 +3,7 @@
   max-width: 1280px;
   margin: 80px auto;
   padding: 0 40px;
+  box-sizing: border-box;
 }
 
 /* ===== GRID LAYOUT ===== */
@@ -35,6 +36,7 @@
 .product-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 /* ===== TITLE ===== */
@@ -46,16 +48,46 @@
   margin-bottom: 18px;
 }
 
+/* ===== TRADEMARK SYMBOL ===== */
+.trademark-symbol {
+  display: inline;
+  font-size: 0.55em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0;
+  padding: 0;
+  letter-spacing: -0.5px;
+}
+
 /* ===== META TEXT ===== */
 .product-info p {
   font-size: 0.95rem;
   color: #475569;
   margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.product-info .meta strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ===== PACK SIZE ===== */
+.selected-pack-size {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: #f1f5f9;
+  border-left: 3px solid #2563eb;
+  border-radius: 8px;
+}
+
+.product-info > .meta {
+  margin-bottom: 12px;
 }
 
 /* ===== VARIANTS ===== */
 .variant-section {
-  margin-top: 40px;
+  margin-top: 35px;
 }
 
 .variant-section h3 {
@@ -65,9 +97,15 @@
   margin-bottom: 14px;
 }
 
+.variant-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .variant-section button {
   padding: 10px 20px;
-  margin: 8px 12px 8px 0;
+  margin: 0 4px 8px 0;
   border-radius: 999px;
   border: 1px solid #cbd5f5;
   background: white;
@@ -91,7 +129,7 @@
 
 /* ===== PRICE ===== */
 .price {
-  margin-top: 36px;
+  margin-top: 30px;
   font-size: 1.8rem;
   font-weight: 700;
   color: #0f172a;
@@ -109,7 +147,7 @@
 
 /* ===== CTA ===== */
 .enquire-btn {
-  margin-top: 40px;
+  margin-top: 35px;
   align-self: flex-start;
   padding: 16px 36px;
   font-size: 1rem;
@@ -130,9 +168,13 @@
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
+  .product-detail-container {
+    padding: 0 25px;
+  }
+
   .product-detail-grid {
     grid-template-columns: 1fr;
-    gap: 50px;
+    gap: 40px;
   }
 
   .product-image {
@@ -141,5 +183,47 @@
 
   .product-info h1 {
     font-size: 2.2rem;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  .product-detail-container {
+    margin: 35px auto;
+    padding: 0 16px;
+  }
+
+  .product-image {
+    padding: 25px;
+    border-radius: 16px;
+  }
+
+  .product-image img {
+    max-width: 280px;
+  }
+
+  .product-info h1 {
+    font-size: 1.8rem;
+  }
+
+  .variant-section {
+    margin-top: 25px;
+  }
+
+  .variant-section button {
+    font-size: 0.85rem;
+    padding: 9px 15px;
+  }
+
+  .price {
+    font-size: 1.5rem;
+    margin-top: 25px;
+  }
+
+  .enquire-btn {
+    width: 100%;
+    align-self: stretch;
+    padding: 14px 20px;
+    margin-top: 25px;
   }
 }

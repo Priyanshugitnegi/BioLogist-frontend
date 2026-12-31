@@ -12,10 +12,23 @@ import logo from "../assets/logo.png";
 
 import "./Footer.css";
 
+// Display TM as a small raised trademark
+const formatTrademark = (name) => {
+  if (!name) return name;
+
+  return name.split(/TM\b/g).map((part, index, arr) => (
+    <React.Fragment key={index}>
+      {part}
+      {index < arr.length - 1 && (
+        <sup className="trademark-symbol">TM</sup>
+      )}
+    </React.Fragment>
+  ));
+};
+
 const Footer = () => {
   const [categories, setCategories] = useState([]);
 
-  // Fetch categories from backend
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -43,7 +56,6 @@ const Footer = () => {
         <div className="footer-section logo-section">
 
           <Link to="/" className="footer-logo">
-
             <img
               src={logo}
               alt="BioLogist Scientific Private Limited"
@@ -53,7 +65,6 @@ const Footer = () => {
             <span className="footer-brand">
               BioLogist Scientific Private Limited
             </span>
-
           </Link>
 
           <p className="footer-desc">
@@ -64,7 +75,6 @@ const Footer = () => {
           </p>
 
           <div className="social-links">
-
             <a
               href="https://www.instagram.com/biologist_scientific/"
               aria-label="BioLogist Scientific Instagram"
@@ -74,7 +84,6 @@ const Footer = () => {
               <Instagram size={20} />
               <span>Follow us on Instagram</span>
             </a>
-
           </div>
 
         </div>
@@ -82,30 +91,14 @@ const Footer = () => {
         {/* QUICK LINKS */}
         <div className="footer-section">
 
-          <h3 className="footer-title">
-            Quick Links
-          </h3>
+          <h3 className="footer-title">Quick Links</h3>
 
           <ul className="footer-links">
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-
-            <li>
-              <Link to="/products">Products</Link>
-            </li>
-
-            <li>
-              <Link to="/about">About Us</Link>
-            </li>
-
-            <li>
-              <Link to="/contact">Contact</Link>
-            </li>
-
-            <li>
-              <Link to="/enquiry">Enquiry</Link>
-            </li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/products">Products</Link></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/enquiry">Enquiry</Link></li>
           </ul>
 
         </div>
@@ -113,22 +106,18 @@ const Footer = () => {
         {/* DYNAMIC PRODUCT CATEGORIES */}
         <div className="footer-section">
 
-          <h3 className="footer-title">
-            Product Categories
-          </h3>
+          <h3 className="footer-title">Product Categories</h3>
 
           <ul className="footer-links">
-
             {categories.map((cat) => (
               <li key={cat.id}>
                 <Link
                   to={`/products?category=${encodeURIComponent(cat.slug)}`}
                 >
-                  {cat.name}
+                  {formatTrademark(cat.name)}
                 </Link>
               </li>
             ))}
-
           </ul>
 
         </div>
@@ -136,41 +125,31 @@ const Footer = () => {
         {/* CONTACT INFORMATION */}
         <div className="footer-section">
 
-          <h3 className="footer-title">
-            Get in Touch
-          </h3>
+          <h3 className="footer-title">Get in Touch</h3>
 
-          {/* EMAIL */}
           <div className="contact-item">
             <Mail size={18} />
-
             <a href="mailto:biologist.scientific@yahoo.com">
               biologist.scientific@yahoo.com
             </a>
           </div>
 
-          {/* PHONE NUMBER 1 */}
           <div className="contact-item">
             <Phone size={18} />
-
             <a href="tel:+919315499796">
               +91 9315499796
             </a>
           </div>
 
-          {/* PHONE NUMBER 2 */}
           <div className="contact-item">
             <Phone size={18} />
-
             <a href="tel:+919971979690">
               +91 9971979690
             </a>
           </div>
 
-          {/* COMPANY ADDRESS */}
           <div className="contact-item">
             <MapPin size={18} />
-
             <span>
               BioLogist Scientific Private Limited,
               201/235C, Shanti Complex,
@@ -185,12 +164,10 @@ const Footer = () => {
 
       {/* COPYRIGHT */}
       <div className="footer-bottom">
-
         <p>
           © {new Date().getFullYear()} BioLogist Scientific
           Private Limited. All rights reserved.
         </p>
-
       </div>
 
     </footer>

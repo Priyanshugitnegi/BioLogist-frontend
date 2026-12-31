@@ -7,13 +7,27 @@ import kitBox from "../assets/kit box.jpeg";
 
 import "./Home.css";
 
+// Format TM as a small raised trademark
+const formatTrademark = (name) => {
+  if (!name) return name;
+
+  return name.split(/TM\b/g).map((part, index, arr) => (
+    <React.Fragment key={index}>
+      {part}
+      {index < arr.length - 1 && (
+        <sup className="trademark-symbol">TM</sup>
+      )}
+    </React.Fragment>
+  ));
+};
+
 const Home = () => {
   const navigate = useNavigate();
 
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch categories dynamically from backend
+  // Fetch categories dynamically
   useEffect(() => {
     const fetchCategories = async () => {
       try {
@@ -119,11 +133,15 @@ const Home = () => {
                 />
 
                 <div className="category-overlay">
-                  <span>{cat.name}</span>
+
+                  <span>
+                    {formatTrademark(cat.name)}
+                  </span>
 
                   <small>
                     {cat.product_count ?? 0} Products
                   </small>
+
                 </div>
 
               </div>

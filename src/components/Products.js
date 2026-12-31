@@ -6,6 +6,20 @@ import "./Products.css";
 import kitBoxImg from "../assets/kit box.jpeg";
 import bufferBottleImg from "../assets/buffer bottle.jpeg";
 
+// Display TM as a small raised trademark symbol
+const formatProductName = (name) => {
+  if (!name) return name;
+
+  return name.split(/TM\b/g).map((part, index, arr) => (
+    <React.Fragment key={index}>
+      {part}
+      {index < arr.length - 1 && (
+        <sup className="trademark-symbol">TM</sup>
+      )}
+    </React.Fragment>
+  ));
+};
+
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -19,7 +33,7 @@ const Products = () => {
 
   /* =======================
      FETCH ALL PRODUCTS
-     ======================= */
+  ======================= */
   useEffect(() => {
     const fetchAllProducts = async () => {
       let all = [];
@@ -28,7 +42,7 @@ const Products = () => {
       while (url) {
         const res = await api.get(url);
         all = [...all, ...res.data.results];
-        url = res.data.next; // pagination magic
+        url = res.data.next;
       }
 
       setProducts(all);
@@ -39,17 +53,23 @@ const Products = () => {
 
   /* =======================
      FETCH CATEGORIES
-     ======================= */
+  ======================= */
   useEffect(() => {
     api
       .get("/api/categories/")
-      .then((res) => setCategories(res.data.results || []))
+      .then((res) => {
+        const data = Array.isArray(res.data)
+          ? res.data
+          : res.data.results || [];
+
+        setCategories(data);
+      })
       .catch(console.error);
   }, []);
 
   /* =======================
-     FILTER LOGIC (CORRECT)
-     ======================= */
+     FILTER LOGIC
+  ======================= */
   const filteredProducts = useMemo(() => {
     let list = [...products];
 
@@ -74,9 +94,11 @@ const Products = () => {
     if (searchQuery) {
       list = list.filter((p) => {
         const nameMatch = p.name?.toLowerCase().includes(searchQuery);
+
         const variantMatch = p.variants?.some((v) =>
           v.catalog_number?.toLowerCase().includes(searchQuery)
         );
+
         return nameMatch || variantMatch;
       });
     }
@@ -86,22 +108,29 @@ const Products = () => {
 
   /* =======================
      IMAGE LOGIC
-     ======================= */
+  ======================= */
   const getProductImage = (product) => {
     const isKit = product.variants?.some((v) =>
       v.quantity?.toLowerCase().includes("kit")
     );
+
     return isKit ? kitBoxImg : bufferBottleImg;
   };
 
   return (
     <div className="products-page">
+
+      {/* PAGE HEADER */}
       <header className="products-header">
         <h1>Our Products</h1>
-        <p>Premium molecular biology reagents trusted worldwide</p>
+        <p>
+          Premium molecular biology reagents trusted worldwide
+        </p>
       </header>
 
+      {/* CATEGORY FILTERS */}
       <div className="category-bar">
+
         <Link
           to="/products"
           className={`category-pill ${
@@ -124,21 +153,37 @@ const Products = () => {
             <span>{cat.product_count}</span>
           </Link>
         ))}
+
       </div>
 
+      {/* PRODUCT GRID */}
       <section className="products-grid">
+
         {filteredProducts.map((product) => (
           <Link
             key={product.id}
             to={`/product/${product.slug}`}
             className="product-card"
           >
-            <img src={getProductImage(product)} alt={product.name} />
-            <h3>{product.name}</h3>
-            <p>{product.variants?.length || 0} variants</p>
+
+            <img
+              src={getProductImage(product)}
+              alt={product.name}
+            />
+
+            <h3>
+              {formatProductName(product.name)}
+            </h3>
+
+            <p>
+              {product.variants?.length || 0} variants
+            </p>
+
           </Link>
         ))}
+
       </section>
+
     </div>
   );
 };

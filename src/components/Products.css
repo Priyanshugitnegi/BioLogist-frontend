@@ -161,15 +161,11 @@
 }
 
 .trademark-symbol {
-  font-size: 0.6em;
+  display: inline;
+  font-size: 0.55em;
   vertical-align: super;
   line-height: 0;
-  margin-left: 1px;
-}
-
-.trademark-symbol {
-  font-size: 0.6em;
-  vertical-align: super;
-  line-height: 0;
-  margin-left: 1px;
+  margin-left: 0;
+  padding: 0;
+  letter-spacing: -0.5px;
 }

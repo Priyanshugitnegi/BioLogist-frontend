@@ -41,14 +41,18 @@ const Products = () => {
 
       while (url) {
         const res = await api.get(url);
-        all = [...all, ...res.data.results];
+
+        all = [...all, ...(res.data.results || [])];
+
         url = res.data.next;
       }
 
       setProducts(all);
     };
 
-    fetchAllProducts().catch(console.error);
+    fetchAllProducts().catch((error) => {
+      console.error("Failed to fetch products:", error);
+    });
   }, []);
 
   /* =======================
@@ -64,7 +68,9 @@ const Products = () => {
 
         setCategories(data);
       })
-      .catch(console.error);
+      .catch((error) => {
+        console.error("Failed to fetch categories:", error);
+      });
   }, []);
 
   /* =======================
@@ -144,13 +150,16 @@ const Products = () => {
         {categories.map((cat) => (
           <Link
             key={cat.id}
-            to={`/products?category=${cat.slug}`}
+            to={`/products?category=${encodeURIComponent(cat.slug)}`}
             className={`category-pill ${
               cat.slug === categorySlug ? "active" : ""
             }`}
           >
-            {cat.name}
-            <span>{cat.product_count}</span>
+            {formatProductName(cat.name)}
+
+            <span>
+              {cat.product_count ?? 0}
+            </span>
           </Link>
         ))}
 
@@ -159,28 +168,34 @@ const Products = () => {
       {/* PRODUCT GRID */}
       <section className="products-grid">
 
-        {filteredProducts.map((product) => (
-          <Link
-            key={product.id}
-            to={`/product/${product.slug}`}
-            className="product-card"
-          >
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((product) => (
+            <Link
+              key={product.id}
+              to={`/product/${product.slug}`}
+              className="product-card"
+            >
 
-            <img
-              src={getProductImage(product)}
-              alt={product.name}
-            />
+              <img
+                src={getProductImage(product)}
+                alt={product.name}
+              />
 
-            <h3>
-              {formatProductName(product.name)}
-            </h3>
+              <h3>
+                {formatProductName(product.name)}
+              </h3>
 
-            <p>
-              {product.variants?.length || 0} variants
-            </p>
+              <p>
+                {product.variants?.length || 0} variants
+              </p>
 
-          </Link>
-        ))}
+            </Link>
+          ))
+        ) : (
+          <p className="no-products">
+            No products found.
+          </p>
+        )}
 
       </section>
 

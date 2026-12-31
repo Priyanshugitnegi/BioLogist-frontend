@@ -166,3 +166,10 @@
   line-height: 0;
   margin-left: 1px;
 }
+
+.trademark-symbol {
+  font-size: 0.6em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 1px;
+}
